@@ -3,14 +3,14 @@ U=os.getenv('MAKEFUN_ENV_URL')
 P=lambda p,d:json.load(u.urlopen(U+p,json.dumps(d).encode()))
 R=[1,1,-1,-1];F=[-1,1,-1,1]
 def T(q,d,k):
- a=(q>>2)+k*R[d];b=(q&3)*2+((q>>2)&1)+k*F[d];return a*4+(b>>1) if 0<=a<8 and 0<=b<8 else -1
+ a=(q>>2)+k*R[d];b=(q&3)*2+((q>>2)&1)+k*F[d];return a*4+(b>>1) if 0<=a<8>0<=b<8 else -1
 S=[];J=[]
 for q in range(32):
  for d in range(4):S+=[T(q,d,1)];J+=[T(q,d,2)]
 MP=[0]*32;KP=[0]*32;NM=['abcdefgh'[(q&3)*2+((q>>2)&1)]+str((q>>2)+1) for q in range(32)]
 for q in range(32):
  a=q>>2;b=(q&3)*2+(a&1);MP[q]=[0,0,2,4,7,11,16,0][a]+3*(1<a<6 and 1<b<6)-(b%7==0)+(a==0)*(0,8,4,8)[b//2];KP[q]=3*(min(b,7-b)+min(a,7-a))-6
-M=100000;TT={};HI=[0]*2048;KI=[[0]*2 for _ in range(200)];N,L=[0],[0];MS=[[0]*64 for _ in range(200)];CS=[r[:]for r in MS]
+M=100000;W=90000;TT={};HI=[0]*2048;KI=[[0]*2 for _ in range(200)];N,L=[0],[0];MS=[[0]*64 for _ in range(200)];CS=[r[:]for r in MS]
 X=Exception
 def V(b,w,k):
  m=0;p=0
@@ -61,7 +61,7 @@ def sr(b,w,k,s,d,a,e,q,p):
  y=b|(w<<32)|(k<<64)|(s<<96)|(q<<97);o=TT.get(y);tm=tc=-1
  if o:
   if o[0]>=d:
-   z=o[1]-(p if o[1]>90000 else -p if o[1]<-90000 else 0)
+   z=o[1]-(p if o[1]>W else -p if o[1]<-W else 0)
    if o[2]==1 or o[2]==2 and z>=e or o[2]==3 and z<=a:return z
   tm=o[3];tc=o[4]
  ho=s<<10
@@ -80,7 +80,7 @@ def sr(b,w,k,s,d,a,e,q,p):
     if KI[p][0]!=mv:KI[p][1]=KI[p][0];KI[p][0]=mv
     HI[ho|(mv&1023)]+=d*d+1
    break
- sv=be+(p if be>90000 else -p if be<-90000 else 0)
+ sv=be+(p if be>W else -p if be<-W else 0)
  TT[y]=(d,sv,3 if be<=a0 else 2 if be>=e else 1,bm,bc)
  return be
 def rt(b,w,k,s,q):
